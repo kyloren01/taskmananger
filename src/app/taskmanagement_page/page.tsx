@@ -189,7 +189,7 @@ export default function TaskManager() {
                       if (e.target.value === "Update") openUpdateModal(task);
                     }}
                   >
-                    <option value="">Select</option>
+                    <option value=""></option>
                     <option value="Delete">Delete</option>
                     <option value="Update">Update</option>
                   </select>

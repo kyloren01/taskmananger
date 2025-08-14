@@ -15,12 +15,10 @@ const pool = new Pool({
   port: 5432,
 });
 
-// Greet
 app.get("/api/greet", (req, res) => {
   res.json({ message: "Hello from backend!" });
 });
 
-// Register
 app.post("/api/register", async (req, res) => {
   const { username, password } = req.body;
   try {
@@ -35,7 +33,6 @@ app.post("/api/register", async (req, res) => {
   }
 });
 
-// Login
 app.post("/api/login", async (req, res) => {
   const { username, password } = req.body;
   try {
@@ -55,7 +52,6 @@ app.post("/api/login", async (req, res) => {
   }
 });
 
-// GET tasks for a user
 app.get("/api/tasks/:userId", async (req, res) => {
   const userId = parseInt(req.params.userId);
   try {
@@ -70,11 +66,9 @@ app.get("/api/tasks/:userId", async (req, res) => {
   }
 });
 
-// Add task for user
 app.post("/api/tasks", async (req, res) => {
   const { name, time, date, place, assigned, status, user_id } = req.body;
 
-  // Validate time format (HH:mm)
   const timeRegex =
     /^([01]?[0-9]|2[0-3]):[0-5][0-9] ([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
   if (!timeRegex.test(time)) {
@@ -83,7 +77,6 @@ app.post("/api/tasks", async (req, res) => {
       .json({ error: "Invalid time format. Use HH:mm (24-hour format)" });
   }
 
-  // Validate date format (YYYY-MM-DD)
   const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
   if (!dateRegex.test(date)) {
     return res
@@ -104,12 +97,10 @@ app.post("/api/tasks", async (req, res) => {
   }
 });
 
-// Update task by id
 app.put("/api/tasks/:id", async (req, res) => {
   const id = parseInt(req.params.id);
   const { name, time, date, place, assigned, status } = req.body;
 
-  // Validate time format (HH:mm)
   const timeRegex = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
   if (!timeRegex.test(time)) {
     return res
